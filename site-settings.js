@@ -182,6 +182,15 @@
     const paymentNote = document.querySelector('#format .payment-note');
     if (paymentNote && data.payment_note) paymentNote.textContent = data.payment_note;
 
+    const formatEmailLink = document.querySelector('#format .format-email-link');
+    if (formatEmailLink) {
+      const email = String(contacts.email || '').trim();
+      formatEmailLink.hidden = !email;
+      if (email) {
+        formatEmailLink.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Запись на консультацию');
+      }
+    }
+
     const supervisionSection = document.querySelector('#supervision');
     if (supervisionSection) {
       supervisionSection.hidden = supervision.enabled === false;
